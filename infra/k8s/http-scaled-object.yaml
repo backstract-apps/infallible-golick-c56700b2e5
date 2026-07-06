@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: infallible-golick-c56700b2e5-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-037758-coll-f4c9cf5b620d4202aa5878285aa16f2e/ # e.g. /infallible-naveen-... infallible-golick-c56700b2e5/
+  scaleTargetRef:
+    name: infallible-golick-c56700b2e5-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: infallible-golick-c56700b2e5-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
